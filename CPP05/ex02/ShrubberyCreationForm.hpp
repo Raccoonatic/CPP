@@ -6,7 +6,7 @@
 /*   By: lde-san- <lde-san-@student.42porto.com>     █░  ░░░ ░░ ░░░  ░█       */
 /*                                                   ███████░░░░███████       */
 /*   Created: 2026/11/16 15:19:24 by lde-san-       ░▒▒██ ▓  ██  ▓ ██▒▒░      */
-/*   Updated: 2026/11/16 21:49:47 by lde-san-           ▒ ░██  ██░ ▒          */
+/*   Updated: 2026/11/27 17:31:48 by lde-san-           ▒ ░██  ██░ ▒          */
 /*                                                         ██████             */
 /*                                                                            */
 /* ************************************************************************** */
@@ -20,12 +20,23 @@ class ShrubberyCreationForm : public AForm
 {
 	public:
 		ShrubberyCreationForm();
+		ShrubberyCreationForm(const std::string &trg);
 		ShrubberyCreationForm(const ShrubberyCreationForm &original);
 		virtual ~ShrubberyCreationForm();
 
-		virtual void	execute(Bureaucrat const & executor) const;
+		virtual void		execute(Bureaucrat const & executor) const;
+		const std::string	&getTarget() const;
 
 		ShrubberyCreationForm &operator=(const ShrubberyCreationForm &rhs);
+
+		class CantOpenCreateFile :  public std::exception
+		{
+			public:
+				virtual const char* what() const throw();
+		};
+
+	private:
+		std::string	target;
 };
 
 #  ifndef DEBUG

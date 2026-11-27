@@ -6,7 +6,7 @@
 /*   By: lde-san- <lde-san-@student.42porto.com>     █░  ░░░ ░░ ░░░  ░█       */
 /*                                                   ███████░░░░███████       */
 /*   Created: 2026/11/16 15:19:19 by lde-san-       ░▒▒██ ▓  ██  ▓ ██▒▒░      */
-/*   Updated: 2026/11/16 20:51:59 by lde-san-           ▒ ░██  ██░ ▒          */
+/*   Updated: 2026/11/21 14:40:42 by lde-san-           ▒ ░██  ██░ ▒          */
 /*                                                         ██████             */
 /*                                                                            */
 /* ************************************************************************** */
@@ -20,12 +20,17 @@ class RobotomyRequestForm : public AForm
 {
 	public:
 		RobotomyRequestForm();
+		RobotomyRequestForm(const std::string &trg);
 		RobotomyRequestForm(const RobotomyRequestForm &original);
 		virtual ~RobotomyRequestForm();
 
 		virtual void	execute(Bureaucrat const & executor) const;
+		const std::string	&getTarget() const;
 
 		RobotomyRequestForm &operator=(const RobotomyRequestForm &rhs);
+
+		private:
+			std::string	target;
 };
 
 #  ifndef DEBUG

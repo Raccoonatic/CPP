@@ -6,7 +6,7 @@
 /*   By: lde-san- <lde-san-@student.42porto.com>     █░  ░░░ ░░ ░░░  ░█       */
 /*                                                   ███████░░░░███████       */
 /*   Created: 2026/11/16 15:17:53 by lde-san-       ░▒▒██ ▓  ██  ▓ ██▒▒░      */
-/*   Updated: 2026/11/16 21:49:45 by lde-san-           ▒ ░██  ██░ ▒          */
+/*   Updated: 2026/11/21 14:54:22 by lde-san-           ▒ ░██  ██░ ▒          */
 /*                                                         ██████             */
 /*                                                                            */
 /* ************************************************************************** */
@@ -109,7 +109,8 @@ PresidentialPardonForm &PresidentialPardonForm::operator=(const PresidentialPard
 	if (this == &rhs)
 		return (*this);
 
-	*this = rhs;
+	this->AForm::operator=(rhs);
+	this->target = rhs.target;
 
 	return (*this);
 }
@@ -124,7 +125,7 @@ void PresidentialPardonForm::execute(Bureaucrat const & executor) const
 	{
 		this->canExecute(executor);
 		std::cout << BB << this->target
-				  << MT << "has been pardoned by "
+				  << MT << " has been pardoned by "
 				  << GD << "Zaphod Beeblebrox"
 				  << MT << "." << RT << std::endl;
 	}
@@ -135,6 +136,7 @@ void PresidentialPardonForm::execute(Bureaucrat const & executor) const
 				  << NR << " The Pardon won't be executed."
 				  << BL << " Aborting"
 				  << BW << "..." << RT << std::endl;
+		throw ;
 	}
 
 	return ;

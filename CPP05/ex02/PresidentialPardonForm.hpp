@@ -6,7 +6,7 @@
 /*   By: lde-san- <lde-san-@student.42porto.com>     █░  ░░░ ░░ ░░░  ░█       */
 /*                                                   ███████░░░░███████       */
 /*   Created: 2026/11/16 15:17:53 by lde-san-       ░▒▒██ ▓  ██  ▓ ██▒▒░      */
-/*   Updated: 2026/11/16 21:49:46 by lde-san-           ▒ ░██  ██░ ▒          */
+/*   Updated: 2026/11/21 14:40:43 by lde-san-           ▒ ░██  ██░ ▒          */
 /*                                                         ██████             */
 /*                                                                            */
 /* ************************************************************************** */
@@ -31,7 +31,7 @@ class PresidentialPardonForm : public AForm
 		PresidentialPardonForm &operator=(const PresidentialPardonForm &rhs);
 
 	private:
-		const std::string	target;
+		std::string	target;
 };
 
 #  ifndef DEBUG
